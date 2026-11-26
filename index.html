@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Descubra o Significado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -148,7 +148,7 @@ body.splash .wrap{position:relative;z-index:1;max-width:none;padding:0}
 .prog i{transition:background .4s}.prog i.now{box-shadow:0 0 12px var(--blue);animation:pulse 1.2s infinite}.prog i.ok{box-shadow:0 0 8px rgba(60,255,150,.5)}
 .qcard{position:relative;overflow:hidden;border-top-color:var(--blue);animation:zoom .55s cubic-bezier(.2,.9,.3,1.2)}
 .qcard::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(60,255,150,.16) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 1.4s .2s ease-out forwards;pointer-events:none}
-.word{color:#f2fff7;text-shadow:0 0 18px rgba(60,255,150,.55),0 0 2px #fff;font-variant-numeric:tabular-nums;min-height:1.08em}
+.word{overflow:hidden;color:#f2fff7;text-shadow:0 0 18px rgba(60,255,150,.55),0 0 2px #fff;font-variant-numeric:tabular-nums;min-height:1.08em}
 .word.done{animation:glowin .6s}
 .opt{animation:slide .45s both;animation-delay:calc(var(--i)*90ms + 420ms);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
 .opt:hover:not(:disabled){transform:translateX(6px);box-shadow:var(--glow)}
@@ -175,6 +175,75 @@ body.splash .wrap{position:relative;z-index:1;max-width:none;padding:0}
 @keyframes fade{from{opacity:1}to{opacity:0}}
 @keyframes combo{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-8deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(-3deg)}75%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}100%{opacity:0;transform:translate(-50%,-70%) scale(1.05) rotate(-3deg)}}
 @keyframes pulse{50%{opacity:.6}}
+/* modo telão */
+.tel{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:999px;
+ background:rgba(2,8,5,.85);border:1px solid rgba(60,255,150,.5);color:#3cff96;font:600 15px "Space Grotesk",Inter,sans-serif;box-shadow:0 0 20px rgba(60,255,150,.25);backdrop-filter:blur(4px)}
+.tel:hover{background:#3cff96;color:#02150a}
+.tel svg{width:20px;height:20px}
+.tel[aria-pressed=true]{background:#3cff96;color:#02150a}
+body.telao .wrap{max-width:1320px}
+body.telao .wrap.wide{max-width:1400px}
+body.telao .top .in{max-width:1400px}
+
+body.telao .brand b{font-size:22px}body.telao .chip{font-size:20px;padding:6px 18px}
+body.telao .prog i{height:10px}
+body.telao .qhead{font-size:20px}
+body.telao .stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:start}
+body.telao .qcard{margin:0;position:sticky;top:96px}
+body.telao .word{font-size:clamp(56px,5.4vw,100px)}
+body.telao .ask{font-size:26px}
+body.telao .hint p,body.telao .link{font-size:21px}
+body.telao .opts{gap:14px}
+body.telao .opt{font-size:clamp(21px,1.6vw,27px);min-height:84px;padding:18px 22px;grid-template-columns:56px 1fr;gap:20px}
+body.telao .opt .k{width:56px;height:56px;font-size:26px}
+body.telao .opt .t{padding-top:8px}body.telao .opt small{font-size:20px}
+body.telao .status{font-size:24px}
+body.telao .lbody h2{font-size:48px}
+body.telao .lbody,body.telao .sec{font-size:23px}body.telao .sec b{font-size:17px}
+body.telao .curio{font-size:20px}
+body.telao .vis{min-height:260px}body.telao .vis svg{max-width:400px}
+body.telao .formula{font-size:clamp(34px,4vw,52px)}body.telao .formula small{font-size:19px}
+body.telao .btn{font-size:21px;min-height:58px;padding:12px 28px}
+body.telao .lfoot span{font-size:19px}
+body.telao .big{font-size:clamp(90px,14vw,150px)}body.telao .sum h2{font-size:30px}
+body.telao table{font-size:20px}body.telao th{font-size:16px}
+body.telao .face.front b{font-size:38px}body.telao .face.back{font-size:19px}body.telao .flip button{min-height:320px}
+body.telao .cards{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+body.telao .glass{width:min(720px,100%)}body.telao .glass h1{font-size:clamp(48px,7vw,80px)}
+body.telao .glass .sub{font-size:22px}body.telao .glass input,body.telao .go{min-height:72px;font-size:26px}
+body.telao .sym{width:90px;height:90px;font-size:40px}
+body.telao .foot{display:none}
+body.telao .float{font-size:56px}
+/* qualquer tela */
+html{-webkit-text-size-adjust:100%}
+@media(max-width:600px){
+ .tel{right:12px;bottom:12px;padding:10px 13px}.tel span{display:none}
+ .wrap{padding-bottom:88px}.brand span{display:none}.brand b{font-size:15px}.logo{width:30px;height:30px;font-size:15px}
+ .top .in{min-height:54px;padding-block:8px}.chip{font-size:13px;padding:3px 10px}
+ .qcard{padding:20px 16px 16px}.word{font-size:clamp(34px,11vw,52px)}.ask{font-size:16px}
+ .opt{padding:12px;grid-template-columns:32px 1fr;gap:10px;font-size:15.5px}.opt .k{width:32px;height:32px;font-size:15px}.opt .t{padding-top:4px}
+ .lbody h2{font-size:25px}.lfoot .btn{width:100%}.vis{min-height:130px}
+ .combo{font-size:40px}.float{font-size:28px}.sum{padding:22px 18px}
+ .foot{padding-bottom:84px}
+ body.telao .opt{font-size:19px;min-height:64px}body.telao .opt .k{width:40px;height:40px;font-size:19px}body.telao .opt{grid-template-columns:40px 1fr}
+ body.telao .word{font-size:clamp(40px,12vw,64px)}body.telao .lbody,body.telao .sec{font-size:18px}body.telao .lbody h2{font-size:30px}
+ body.telao .chip{font-size:14px}body.telao .brand b{font-size:16px}
+}
+@media(max-height:520px) and (orientation:landscape){.hero{padding:10px 16px}.glass{padding:16px 22px}.sym{display:none}.glass .sub{margin:4px 0 12px}.glass h1{font-size:30px}.top{position:relative}}
+@media(min-width:2200px){html{zoom:1.4}}
+@media(min-width:3000px){html{zoom:1.9}}
+@media(max-width:1000px){body.telao .stage{display:block}body.telao .qcard{position:relative;top:0;margin-bottom:18px}}
+/* modo teste (professor) */
+.tst{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));z-index:70;display:none;align-items:center;min-height:36px;padding:6px 10px;
+ background:none;border:0;color:#5f9c78;font:500 12px Inter,sans-serif;opacity:.4;transition:opacity .2s}
+.tst:hover,.tst:focus-visible{opacity:1;color:#ffd23f}
+body.splash .tst{display:flex}
+.chip.test{background:var(--acc);border-color:var(--acc);color:#1a1200}
+.opt.cheat:not(:disabled){border:1px dashed var(--acc)}
+.opt .ans{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#1a1200;background:var(--acc);border-radius:999px;padding:2px 10px}
+.opt:disabled .ans{display:none}
+.testbar{margin:0 0 14px;padding:10px 14px;border:1px dashed rgba(255,210,63,.55);border-radius:10px;color:#ffd23f;font-size:14px;background:rgba(255,210,63,.06)}
+body.telao .testbar{font-size:19px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -182,7 +251,9 @@ body.splash .wrap{position:relative;z-index:1;max-width:none;padding:0}
 <canvas id="rain" aria-hidden="true"></canvas>
 <header class="top"><div class="in"><div class="brand"><div class="logo">D</div><div><b>Descubra o Significado</b><span>Fluxo Djalma · Glossário de Matemática · 1º ano EM</span></div></div><div class="hstats" id="hs"></div></div></header>
 <main class="wrap" id="app"></main>
-<p class="foot">E.E. Profº Djalma Octaviano · Matemática · Use as teclas A–E (ou 1–5) para responder e Enter para avançar.</p>
+<button class="tst" id="tst" title="Modo teste do professor: 3 palavras com a resposta certa marcada" aria-label="Modo teste do professor">teste</button>
+<button class="tel" id="tel" aria-pressed="false" title="Modo telão (tecla T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Modo telão</span></button>
+<p class="foot">E.E. Profº Djalma Octaviano · Matemática · Use as teclas A–E (ou 1–5) para responder, Enter para avançar e T para o modo telão.</p>
 <script>
 {
 const T=[
@@ -279,16 +350,17 @@ const L='ABCDE';
 let best=0,bestName='',player='';
 try{best=+localStorage.getItem('djalma-glossario-best')||0;bestName=localStorage.getItem('djalma-glossario-bestnome')||'';player=localStorage.getItem('djalma-glossario-nome')||''}catch(e){}
 const first=()=>esc(player.split(' ')[0]);
-let S=null;
+let S=null,TEST=false,saved='';
 const wide=on=>app.classList.toggle('wide',on);
 
 function header(){
  if(!S){hs.innerHTML=player?`<span class="chip">Jogador: ${esc(player)}</span>`:'';return}
- hs.innerHTML=`<span class="chip">${esc(player)}</span><span class="chip"><span id="hp">${S.shown||0}</span> pontos</span>${S.streak>=2?`<span class="chip hot">${S.streak} seguidas</span>`:''}`;
+ hs.innerHTML=`${S.test?'<span class="chip test">Modo teste</span>':''}<span class="chip">${esc(player)}</span><span class="chip"><span id="hp">${S.shown||0}</span> pontos</span>${S.streak>=2?`<span class="chip hot">${S.streak} seguidas</span>`:''}`;
  countTo(document.getElementById('hp'),S.shown||0,S.pts);S.shown=S.pts;
 }
 
 function home(){
+ if(TEST){TEST=false;player=saved}
  S=null;splash(true);header();
  app.innerHTML=`<div class="hero"><div class="glass">
   <div class="sym" aria-hidden="true">x²</div>
@@ -328,12 +400,16 @@ function splash(on){document.body.classList.toggle('splash',on);if(!W){size();if
 addEventListener('resize',size);
 
 /* efeitos */
+function fit(el){if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);
+ while(el.scrollWidth>el.clientWidth+1&&f>26){f-=3;el.style.fontSize=f+'px'}}
+addEventListener('resize',()=>fit(document.getElementById('wd')));
 function decode(el,txt){
- if(still){el.textContent=txt;el.classList.add('done');return}
+ if(still){el.textContent=txt;el.classList.add('done');fit(el);return}
+ el.textContent=txt;fit(el);
  const t0=performance.now(),dur=750;
  const step=()=>{const p=(performance.now()-t0)/dur,n=Math.floor(p*txt.length);
   el.textContent=txt.split('').map((c,i)=>i<n||c===' '?c:rc()).join('');
-  if(p<1)requestAnimationFrame(step);else{el.textContent=txt;el.classList.add('done')}};
+  if(p<1)requestAnimationFrame(step);else{el.textContent=txt;el.classList.add('done');fit(el)}};
  step();
 }
 function burst(x,y,color,n){
@@ -350,7 +426,7 @@ function combo(n){if(still)return;const c=document.createElement('div');c.classN
 function countTo(el,from,to,dur=600){if(!el)return;if(still||from===to){el.textContent=to;return}
  const t0=performance.now();const st=()=>{const p=Math.min(1,(performance.now()-t0)/dur);el.textContent=Math.round(from+(to-from)*(1-(1-p)**3));if(p<1)requestAnimationFrame(st)};st()}
 
-function start(list){splash(false);S={q:shuf(list),i:0,pts:0,streak:0,res:[],miss:[],log:[]};wide(false);next();}
+function start(list){splash(false);S={test:TEST,q:shuf(list),i:0,pts:0,streak:0,res:[],miss:[],log:[]};wide(false);next();}
 
 function makeOpts(t){
  const others=T.filter(x=>x.w!==t.w&&x.w!==t.conf);
@@ -359,11 +435,11 @@ function makeOpts(t){
 
 function next(){
  const t=S.q[S.i];S.opts=makeOpts(t);S.hint=false;S.done=false;header();
- app.innerHTML=`<div class="prog" aria-hidden="true">${S.q.map((_,k)=>`<i class="${S.res[k]===true?'ok':S.res[k]===false?'bad':k===S.i?'now':''}"></i>`).join('')}</div>
- <section class="card qcard"><div class="qhead"><span>Palavra ${S.i+1} de ${S.q.length}</span><button class="link" id="sair" style="min-height:auto">Sair do jogo</button></div>
+ app.innerHTML=`${S.test?'<p class="testbar">Modo teste: rodada curta de 3 palavras, com a resposta certa marcada. O recorde não é salvo.</p>':''}<div class="prog" aria-hidden="true">${S.q.map((_,k)=>`<i class="${S.res[k]===true?'ok':S.res[k]===false?'bad':k===S.i?'now':''}"></i>`).join('')}</div>
+ <div class="stage"><section class="card qcard"><div class="qhead"><span>Palavra ${S.i+1} de ${S.q.length}</span><button class="link" id="sair" style="min-height:auto">Sair do jogo</button></div>
   <div class="word" id="wd" aria-label="${esc(t.w)}"></div><p class="ask">Qual é o significado desta palavra?</p>
   <div class="hint" id="hint"><button class="link" id="hb">Ver uma dica (o acerto passa a valer 5 pontos)</button></div></section>
- <div class="opts">${S.opts.map((o,k)=>`<button class="opt" data-k="${k}" style="--i:${k}"><span class="k">${L[k]}</span><span class="t">${esc(o.d)}</span></button>`).join('')}</div>
+ <div class="opts">${S.opts.map((o,k)=>`<button class="opt${S.test&&o.w===t.w?' cheat':''}" data-k="${k}" style="--i:${k}"><span class="k">${L[k]}</span><span class="t">${esc(o.d)}${S.test&&o.w===t.w?'<br><span class="ans">resposta certa</span>':''}</span></button>`).join('')}</div></div>
  <div id="learn"></div>`;
  document.getElementById('sair').onclick=home;
  document.getElementById('hb').onclick=showHint;
@@ -411,7 +487,7 @@ function answer(k){
 function end(){
  const n=S.q.length,acc=S.res.filter(Boolean).length,r=acc/n,pct=Math.round(r*100);
  let rec=false;
- if(n===T.length&&S.pts>best){best=S.pts;bestName=player;rec=true;try{localStorage.setItem('djalma-glossario-best',best);localStorage.setItem('djalma-glossario-bestnome',player)}catch(e){}}
+ if(!S.test&&n===T.length&&S.pts>best){best=S.pts;bestName=player;rec=true;try{localStorage.setItem('djalma-glossario-best',best);localStorage.setItem('djalma-glossario-bestnome',player)}catch(e){}}
  const fala=r===1?`Excelente, ${first()}: você acertou todas.`:r>=.7?`Muito bem, ${first()}. Falta pouco para acertar todas.`:r>=.4?`Bom começo, ${first()}. Revise os termos em vermelho e tente de novo.`:`${first()}, estude as fichas e jogue outra vez.`;
  splash(false);wide(true);header();
  app.innerHTML=`<div class="res"><section class="card sum"><p class="eyebrow">Resultado de ${esc(player)}${rec?' · novo recorde':''}</p>
@@ -430,9 +506,9 @@ function end(){
  if(r>=.7)setTimeout(()=>{burst(innerWidth/2,innerHeight*.35,'#3cff96',40);burst(innerWidth/2,innerHeight*.35,'#ffd23f',24)},500);
  const miss=S.miss;
  const e=document.getElementById('err');if(e)e.onclick=()=>start(miss);
- document.getElementById('again').onclick=()=>start(T);
+ const tst=S.test;document.getElementById('again').onclick=()=>start(tst?shuf(T).slice(0,3):T);
  document.getElementById('fich').onclick=study;
- document.getElementById('men').onclick=()=>{player='';home()};
+ document.getElementById('men').onclick=()=>{if(TEST){TEST=false;player=saved}else player='';home()};
  window.scrollTo({top:0});
 }
 
@@ -453,6 +529,21 @@ document.addEventListener('keydown',ev=>{
  if(!S.done&&k>=0)answer(k);
  else if(S.done&&ev.key==='Enter'&&document.activeElement?.id!=='nx'){const nx=document.getElementById('nx');if(nx)nx.click();}
 });
+
+/* modo teste */
+document.getElementById('tst').onclick=()=>{saved=player;TEST=true;player='Professor';start(shuf(T).slice(0,3))};
+/* modo telão */
+const tb=document.getElementById('tel');
+function telao(on,fs){
+ document.body.classList.toggle('telao',on);tb.setAttribute('aria-pressed',on);tb.querySelector('span').textContent=on?'Sair do telão':'Modo telão';
+ try{localStorage.setItem('djalma-glossario-telao',on?'1':'')}catch(e){}
+ if(fs){try{if(on&&!document.fullscreenElement){const p=document.documentElement.requestFullscreen?.();p&&p.catch(()=>{})}
+  else if(!on&&document.fullscreenElement){const p=document.exitFullscreen();p&&p.catch(()=>{})}}catch(e){}}
+ if(W)size();
+}
+tb.onclick=()=>{telao(!document.body.classList.contains('telao'),true);setTimeout(()=>fit(document.getElementById('wd')),60)};
+document.addEventListener('keydown',ev=>{if((ev.key==='t'||ev.key==='T')&&ev.target.tagName!=='INPUT'&&!ev.ctrlKey&&!ev.metaKey)tb.click()});
+try{if(localStorage.getItem('djalma-glossario-telao'))telao(true,false)}catch(e){}
 home();
 }
 </script>
