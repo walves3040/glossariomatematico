@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descubra o Significado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio e profissional, como material de avaliação bem diagramado; encoraja sem infantilizar
+   IDEA: uma folha de prova institucional com faixa de título, questões em alternativas A–E e gabarito comentado
+   PICTURE: o cartão da palavra em destaque e, após a resposta, o gabarito comentado com figura ou fórmula
+   COLOUR and TYPE: faixa cobalto #1240e0, fundo claro #f3f5fa, preto de texto, laranja só para destaque; Space Grotesk + Inter
+   LAYOUT: faixa de topo com marca e placar, conteúdo em coluna de 860px; tela inicial em duas colunas que empilham no celular */
+:root{color-scheme:dark;--bg:#020805;--card:rgba(5,18,11,.86);--ink:#eafff2;--soft:#8fbfa3;--line:rgba(60,255,150,.22);
+--blue:#3cff96;--pale:rgba(60,255,150,.08);--acc:#ffd23f;--ok:#3cff96;--okbg:rgba(60,255,150,.13);--bad:#ff5c7a;--badbg:rgba(255,92,122,.13);--glow:0 0 24px rgba(60,255,150,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.word,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:rgba(2,8,5,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line);color:var(--ink)}
+.top .in{max-width:1040px;margin:0 auto;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:36px;height:36px;border-radius:8px;background:var(--blue);color:#02150a;box-shadow:var(--glow);display:grid;place-items:center;font:700 18px "Space Grotesk",Inter,sans-serif}
+.brand b{display:block;font:600 17px "Space Grotesk",Inter,sans-serif;line-height:1.15}.brand span{font-size:13px;opacity:.82}
+.hstats{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.chip.hot{background:var(--acc);border-color:var(--acc);color:#1a1200;animation:pulse 1s infinite}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,3.5vw,40px) max(4vw,16px) 56px}
+.wrap.wide{max-width:1040px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 20px 50px -24px #000}
+.btn{min-height:46px;padding:10px 22px;border-radius:9px;font-weight:600;background:var(--blue);color:#02150a;transition:filter .15s,box-shadow .2s}
+.btn:hover{filter:brightness(1.08);box-shadow:var(--glow)}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.sec:hover{border-color:var(--blue)}
+.link{color:var(--blue);font-weight:600;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.eyebrow{color:var(--soft);font-weight:600;font-size:14px;margin:0 0 8px}
+/* tela inicial */
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.intro h1{font-size:clamp(34px,5.4vw,50px);margin-bottom:14px}
+.intro .lead{font-size:17px;color:var(--soft);max-width:52ch;margin:0 0 22px}
+.form{padding:26px}
+.form label{display:block;font-weight:600;margin-bottom:8px}
+.form input{width:100%;min-height:50px;font-size:17px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);margin-bottom:14px}
+
+.form .btn{width:100%}
+.err{color:var(--bad);font-weight:600;font-size:14px;margin:-6px 0 12px}
+.how{padding:24px}
+.how h3{font-size:19px;margin-bottom:14px}
+.how ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+.how li{display:grid;grid-template-columns:32px 1fr;gap:12px;counter-increment:s}
+.how li::before{content:counter(s);width:32px;height:32px;border-radius:8px;background:var(--pale);color:var(--blue);display:grid;place-items:center;font:700 15px "Space Grotesk",Inter,sans-serif}
+.how li b{display:block}.how li span{color:var(--soft);font-size:15px}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:20px;padding-top:16px;text-align:center}
+.score b{display:block;font:600 24px "Space Grotesk",Inter,sans-serif;color:var(--blue)}.score span{font-size:13px;color:var(--soft)}
+.note{margin-top:14px;font-size:14px;color:var(--soft)}
+/* jogo */
+.prog{display:flex;gap:4px;margin-bottom:18px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.ok{background:var(--ok)}.prog i.bad{background:var(--bad)}.prog i.now{background:var(--blue)}
+.qcard{padding:28px 28px 22px;border-top:4px solid var(--blue);margin-bottom:18px}
+.qhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-weight:600;font-size:14px;margin-bottom:10px}
+.word{font-size:clamp(40px,8vw,64px);color:var(--ink)}
+.ask{margin:10px 0 0;color:var(--soft);font-size:17px}
+.hint{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hint p{margin:0;background:var(--pale);border-left:3px solid var(--blue);padding:8px 14px;border-radius:0 8px 8px 0;font-weight:500}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:58px;font-size:16.5px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--pale)}
+.opt .k{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);font:700 16px "Space Grotesk",Inter,sans-serif;color:var(--blue);background:var(--bg)}
+.opt .t{padding-top:6px}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}.opt.dim{opacity:.5}
+.opt small{display:block;font-weight:600;margin-top:6px;color:var(--bad);font-size:14px}
+.learn{margin-top:22px;overflow:hidden;animation:up .35s ease}
+.lhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 24px;background:var(--okbg);border-bottom:1px solid var(--line)}
+.learn.miss .lhead{background:var(--badbg)}
+.status{font-weight:700;color:var(--ok)}.learn.miss .status{color:var(--bad)}
+.lbody{padding:22px 24px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.lbody h2{font-size:30px;margin-bottom:12px}
+.sec{margin:0 0 12px}.sec b{display:block;font-size:13px;color:var(--blue);font-weight:700;margin-bottom:2px}
+.curio{margin:4px 0 0;padding:12px 14px;background:var(--bg);border-radius:8px;font-size:15px;color:var(--soft)}
+.vis{border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:170px;display:grid;place-items:center;padding:14px;color:var(--blue)}
+.vis svg{width:100%;max-width:240px;height:auto}
+.formula{font:600 clamp(24px,4.4vw,32px) "Space Grotesk",Inter,sans-serif;text-align:center;line-height:1.35;color:var(--ink)}
+.formula small{display:block;font:500 14px Inter;color:var(--soft);margin-top:6px}
+mark{background:rgba(60,255,150,.18);color:var(--blue);box-shadow:0 0 14px rgba(60,255,150,.3);border-radius:5px;padding:0 6px}
+.lfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 24px;border-top:1px solid var(--line)}
+.lfoot span{color:var(--soft);font-size:14px}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+/* resultado */
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start}
+.sum{padding:28px;text-align:center}
+.big{font-size:clamp(60px,12vw,88px);color:var(--blue);line-height:1}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:18px 0 8px}.meter i{display:block;height:100%;background:var(--ok)}
+.sum h2{font-size:22px;margin:16px 0 18px}
+.sum .btn{display:block;width:100%;margin-top:10px}
+.tbl{padding:8px 0}
+.tbl h3{font-size:18px;padding:14px 22px 6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 22px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.r{white-space:nowrap;font-weight:700}.okt{color:var(--ok)}.badt{color:var(--bad)}
+td small{color:var(--soft);display:block}
+/* fichas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.flip{perspective:900px}
+.flip button{position:relative;width:100%;min-height:240px;transform-style:preserve-3d;transition:transform .5s}
+.flip.on button{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;text-align:left}
+.face.front{justify-content:center;align-items:center;text-align:center;border-top:4px solid var(--blue)}
+.face.front b{font:600 28px "Space Grotesk",Inter,sans-serif}
+.face.front span{color:var(--soft);font-size:13px;margin-top:6px}
+.face.back{transform:rotateY(180deg);font-size:14.5px;gap:8px;overflow:auto}
+.face.back b{color:var(--blue);font-family:"Space Grotesk",Inter,sans-serif;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.foot{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px) 28px;color:var(--soft);font-size:13px}
+@media(max-width:760px){.intro,.res,.lbody{grid-template-columns:1fr}.qcard{padding:24px 18px 18px}.lbody,.lhead,.lfoot{padding-inline:18px}th,td{padding:10px 16px}}
+/* tela inicial com chuva de números */
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22;transition:opacity .8s}
+.wrap,.foot{position:relative;z-index:1}
+body.splash{background:#020805}
+body.splash #rain{opacity:1}
+body.splash .top,body.splash .foot{display:none}
+body.splash .wrap{position:relative;z-index:1;max-width:none;padding:0}
+.hero{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.glass{width:min(460px,100%);text-align:center;padding:clamp(28px,5vw,44px) clamp(22px,4vw,38px);border-radius:18px;
+ background:rgba(3,14,8,.78);border:1px solid rgba(60,255,150,.4);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+ box-shadow:0 0 0 1px rgba(60,255,150,.08),0 0 60px rgba(30,220,110,.25),0 30px 60px -20px #000;animation:in .7s ease}
+.sym{width:64px;height:64px;margin:0 auto 18px;border-radius:16px;display:grid;place-items:center;font:700 28px "Space Grotesk",Inter,sans-serif;color:#020805;background:#3cff96;box-shadow:0 0 28px rgba(60,255,150,.6)}
+.glass h1{color:#f2fff7;font-size:clamp(32px,6.4vw,46px);text-shadow:0 0 22px rgba(60,255,150,.45)}
+.glass .sub{color:#8fdcae;margin:10px 0 26px;font-size:15px}
+.glass input{width:100%;min-height:54px;font-size:18px;text-align:center;padding:10px 14px;border-radius:11px;color:#f2fff7;
+ background:rgba(0,0,0,.55);border:1px solid rgba(60,255,150,.45);margin-bottom:14px}
+.glass input::placeholder{color:#5f9c78}
+.glass input:focus{outline:none;border-color:#3cff96;box-shadow:0 0 0 3px rgba(60,255,150,.25)}
+.go{width:100%;min-height:54px;border-radius:11px;background:#3cff96;color:#02150a;font:700 18px "Space Grotesk",Inter,sans-serif;transition:box-shadow .2s,transform .1s}
+.go:hover{box-shadow:0 0 26px rgba(60,255,150,.7)}.go:active{transform:translateY(1px)}
+.glass .err{color:#ff9b9b;margin:-4px 0 12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+/* efeitos */
+.prog i{transition:background .4s}.prog i.now{box-shadow:0 0 12px var(--blue);animation:pulse 1.2s infinite}.prog i.ok{box-shadow:0 0 8px rgba(60,255,150,.5)}
+.qcard{position:relative;overflow:hidden;border-top-color:var(--blue);animation:zoom .55s cubic-bezier(.2,.9,.3,1.2)}
+.qcard::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(60,255,150,.16) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 1.4s .2s ease-out forwards;pointer-events:none}
+.word{color:#f2fff7;text-shadow:0 0 18px rgba(60,255,150,.55),0 0 2px #fff;font-variant-numeric:tabular-nums;min-height:1.08em}
+.word.done{animation:glowin .6s}
+.opt{animation:slide .45s both;animation-delay:calc(var(--i)*90ms + 420ms);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.opt:hover:not(:disabled){transform:translateX(6px);box-shadow:var(--glow)}
+.opt.right{box-shadow:0 0 0 1px var(--ok),0 0 34px rgba(60,255,150,.45);animation:win .6s}
+.opt.wrong{animation:shake .5s}
+.qcard.shake{animation:shake .5s}
+.learn{animation:rise .55s cubic-bezier(.2,.9,.3,1.1)}
+.learn .vis{animation:glowin 1s .3s both}
+.pt{position:fixed;pointer-events:none;z-index:60;font:700 20px "Space Grotesk",Inter,sans-serif;text-shadow:0 0 10px currentColor;animation:fly 1s ease-out forwards}
+.float{position:fixed;pointer-events:none;z-index:61;font:700 34px "Space Grotesk",Inter,sans-serif;color:var(--ok);text-shadow:0 0 18px rgba(60,255,150,.8);transform:translate(-50%,-50%);animation:up2 1.1s ease-out forwards}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:59;animation:fade .7s forwards}
+.combo{position:fixed;left:50%;top:42%;z-index:62;pointer-events:none;font:700 clamp(44px,9vw,84px) "Space Grotesk",Inter,sans-serif;color:var(--acc);text-shadow:0 0 30px rgba(255,210,63,.8),0 4px 0 #6b4e00;white-space:nowrap;animation:combo 1.4s cubic-bezier(.2,.9,.3,1.3) forwards}
+.big{text-shadow:0 0 30px rgba(60,255,150,.6)}
+.meter i{width:0;transition:width 1.2s cubic-bezier(.2,.9,.3,1);box-shadow:0 0 14px var(--ok)}
+@keyframes zoom{from{opacity:0;transform:scale(.92);filter:blur(6px)}}
+@keyframes sweep{to{transform:translateX(100%)}}
+@keyframes slide{from{opacity:0;transform:translateX(-28px)}}
+@keyframes win{40%{transform:scale(1.03)}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@keyframes glowin{from{opacity:.2;filter:brightness(2.4) blur(2px)}}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.6);opacity:0}}
+@keyframes up2{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
+@keyframes fade{from{opacity:1}to{opacity:0}}
+@keyframes combo{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-8deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(-3deg)}75%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}100%{opacity:0;transform:translate(-50%,-70%) scale(1.05) rotate(-3deg)}}
+@keyframes pulse{50%{opacity:.6}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header class="top"><div class="in"><div class="brand"><div class="logo">D</div><div><b>Descubra o Significado</b><span>Fluxo Djalma · Glossário de Matemática · 1º ano EM</span></div></div><div class="hstats" id="hs"></div></div></header>
+<main class="wrap" id="app"></main>
+<p class="foot">E.E. Profº Djalma Octaviano · Matemática · Use as teclas A–E (ou 1–5) para responder e Enter para avançar.</p>
+<script>
+{
+const T=[
+{w:"Álgebra",d:"Parte da matemática que utiliza letras e números para representar valores e resolver problemas.",
+ dica:"É conhecida como a “matemática das letras”.",
+ exp:"Quando não sabemos um valor, damos um nome a ele — normalmente uma letra como x — e usamos as regras das operações para descobri-lo.",
+ ex:"“Pensei num número, somei 5 e deu 12.” Em álgebra: x + 5 = 12, então x = 7.",
+ cur:"A palavra vem do árabe al-jabr (“restauração”), do título de um livro do matemático persa al-Khwarizmi, do século IX.",
+ vis:'<div class="formula"><mark>x</mark> + 5 = 12<small>a letra guarda o valor desconhecido</small></div>',conf:"Expressão algébrica"},
+{w:"Ângulo",d:"Abertura formada por duas semirretas que possuem a mesma origem.",
+ dica:"É medido em graus (°).",
+ exp:"As duas semirretas são os lados do ângulo, e a origem comum é o vértice. Quanto mais “aberto”, maior a medida.",
+ ex:"Os ponteiros de um relógio às 3 horas formam um ângulo de 90°, o ângulo reto.",
+ cur:"Uma volta completa tem 360°. Meia volta tem 180°: é o ângulo raso.",
+ vis:'<svg viewBox="0 0 200 130"><line x1="30" y1="110" x2="185" y2="110" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="110" x2="140" y2="20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M80 110 A50 50 0 0 0 68.7 78.4" fill="none" stroke="#e8590c" stroke-width="4"/><circle cx="30" cy="110" r="6" fill="#e8590c"/><text x="88" y="98" font-size="16" font-weight="800" fill="currentColor">40°</text><text x="10" y="128" font-size="13" fill="currentColor">vértice</text></svg>',conf:"Diâmetro"},
+{w:"Área",d:"Medida da superfície de uma figura geométrica.",
+ dica:"É medida em unidades “ao quadrado”, como m² e cm².",
+ exp:"Medir a área é contar quantos quadradinhos de 1 unidade cabem dentro da figura.",
+ ex:"Um retângulo de 5 m por 3 m tem área 5 × 3 = 15 m².",
+ cur:"Perímetro é outra coisa: é o comprimento do contorno. O mesmo retângulo tem perímetro 16 m.",
+ vis:'<svg viewBox="0 0 200 130"><g stroke="currentColor" stroke-width="1.5" fill="rgba(60,255,150,.35)"><rect x="25" y="15" width="150" height="90"/></g><g stroke="currentColor" stroke-width="1" opacity=".6"><path d="M55 15v90M85 15v90M115 15v90M145 15v90M25 45h150M25 75h150"/></g><rect x="25" y="15" width="150" height="90" fill="none" stroke="currentColor" stroke-width="4"/><text x="100" y="124" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">5 × 3 = 15 quadradinhos</text></svg>',conf:"Ângulo"},
+{w:"Base",d:"Número ou medida utilizada como referência em uma potência ou figura geométrica.",
+ dica:"Na potência, é o número “grande”, embaixo.",
+ exp:"Na potência, a base é o número que se repete na multiplicação. Na geometria, é o lado (ou face) de referência para medir a altura.",
+ ex:"Em 2³ = 2 × 2 × 2 = 8, a base é 2. No triângulo, área = base × altura ÷ 2.",
+ cur:"Base e expoente andam juntos: a base diz QUAL número se multiplica; o expoente diz QUANTAS vezes.",
+ vis:'<div class="formula"><mark>2</mark><sup>3</sup> = 2 × 2 × 2 = 8<small>a base é o número que se repete</small></div>',conf:"Expoente"},
+{w:"Coeficiente",d:"Número que acompanha uma letra em uma expressão algébrica.",
+ dica:"Fica colado à esquerda da letra, multiplicando-a.",
+ exp:"O coeficiente multiplica a parte literal (as letras). Se não aparece número, o coeficiente é 1.",
+ ex:"Em 7x, o coeficiente é 7. Em −3a², é −3. Em y, é 1.",
+ cur:"Termos com a mesma parte literal são “semelhantes”: em 4x + 2x, somamos os coeficientes e obtemos 6x.",
+ vis:'<div class="formula"><mark>7</mark>x &nbsp; <mark>−3</mark>a² &nbsp; <mark>1</mark>y<small>o número que multiplica a letra</small></div>',conf:"Expressão algébrica"},
+{w:"Conjunto",d:"Agrupamento de elementos que possuem alguma característica em comum.",
+ dica:"É escrito entre chaves { }.",
+ exp:"Os elementos são listados entre chaves ou descritos por uma propriedade. Usamos ∈ para dizer que um elemento pertence ao conjunto.",
+ ex:"A = {2, 4, 6, 8} é o conjunto dos números pares positivos menores que 10. Então 4 ∈ A e 5 ∉ A.",
+ cur:"Os conjuntos numéricos têm nomes próprios: ℕ (naturais), ℤ (inteiros), ℚ (racionais) e ℝ (reais).",
+ vis:'<svg viewBox="0 0 200 130"><ellipse cx="100" cy="62" rx="88" ry="52" fill="rgba(60,255,150,.12)" stroke="currentColor" stroke-width="4"/><g font-size="22" font-weight="800" fill="currentColor" text-anchor="middle"><text x="62" y="55">2</text><text x="110" y="45">4</text><text x="80" y="90">6</text><text x="140" y="82">8</text></g><text x="22" y="126" font-size="16" font-weight="800" fill="#e8590c">A</text></svg>',conf:"Função"},
+{w:"Coordenadas",d:"Números que indicam a posição de um ponto no plano cartesiano.",
+ dica:"São escritas como um par ordenado (x, y).",
+ exp:"O primeiro número (abscissa) é a posição no eixo horizontal x; o segundo (ordenada) é a posição no eixo vertical y.",
+ ex:"O ponto P(3, 2) fica 3 casas para a direita e 2 casas para cima a partir da origem (0, 0).",
+ cur:"A ordem importa: (3, 2) e (2, 3) são pontos diferentes. O plano leva o nome de René Descartes.",
+ vis:'<svg viewBox="0 0 200 140"><g stroke="currentColor" opacity=".25"><path d="M60 10v110M90 10v110M120 10v110M150 10v110M30 30h150M30 60h150M30 90h150"/></g><path d="M30 120h160M30 120V5" stroke="currentColor" stroke-width="3"/><path d="M30 60h90v60" fill="none" stroke="#e8590c" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="120" cy="60" r="7" fill="#e8590c"/><text x="128" y="52" font-size="15" font-weight="800" fill="currentColor">P(3, 2)</text><text x="186" y="136" font-size="13" fill="currentColor">x</text><text x="16" y="14" font-size="13" fill="currentColor">y</text></svg>',conf:"Função"},
+{w:"Diâmetro",d:"Segmento de reta que atravessa o centro de uma circunferência, ligando dois pontos dela.",
+ dica:"Vale o dobro do raio.",
+ exp:"É a maior corda da circunferência. Como passa pelo centro, é formado por dois raios: d = 2r.",
+ ex:"Se o raio de uma roda mede 4 cm, o diâmetro mede 8 cm.",
+ cur:"Dividindo o comprimento de qualquer circunferência pelo seu diâmetro, sempre dá π ≈ 3,14.",
+ vis:'<svg viewBox="0 0 200 130"><circle cx="100" cy="65" r="55" fill="none" stroke="currentColor" stroke-width="4"/><line x1="45" y1="65" x2="155" y2="65" stroke="#e8590c" stroke-width="4"/><circle cx="100" cy="65" r="5" fill="currentColor"/><circle cx="45" cy="65" r="5" fill="#e8590c"/><circle cx="155" cy="65" r="5" fill="#e8590c"/><text x="100" y="56" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">d = 2r</text></svg>',conf:"Ângulo"},
+{w:"Equação",d:"Igualdade matemática que possui uma ou mais incógnitas.",
+ dica:"Sempre tem um sinal de igual (=) e algo a descobrir.",
+ exp:"Resolver a equação é encontrar o valor da incógnita que torna a igualdade verdadeira.",
+ ex:"2x + 3 = 11 → 2x = 8 → x = 4. Conferindo: 2·4 + 3 = 11 ✓.",
+ cur:"Sem o sinal de igual, 2x + 3 não é equação: é uma expressão algébrica.",
+ vis:'<div class="formula">2x + 3 <mark>=</mark> 11<small>igualdade + incógnita → x = 4</small></div>',conf:"Expressão algébrica"},
+{w:"Expoente",d:"Número que indica quantas vezes a base deve ser multiplicada por ela mesma.",
+ dica:"É o número pequeno, lá no alto.",
+ exp:"O expoente conta quantas vezes a base aparece como fator na multiplicação.",
+ ex:"Em 2⁵ = 2 × 2 × 2 × 2 × 2 = 32, o expoente é 5.",
+ cur:"Todo número diferente de zero elevado a 0 vale 1. Exemplo: 7⁰ = 1.",
+ vis:'<div class="formula">2<sup><mark>5</mark></sup> = 32<small>2 multiplicado 5 vezes</small></div>',conf:"Base"},
+{w:"Expressão algébrica",d:"Expressão matemática formada por números, letras e operações.",
+ dica:"Mistura números e letras, mas NÃO tem sinal de igual.",
+ exp:"É uma “receita” de cálculo. Quando trocamos as letras por números, obtemos o valor numérico da expressão.",
+ ex:"3x + 2y − 5. Para x = 1 e y = 2: 3 + 4 − 5 = 2.",
+ cur:"Se colocarmos um sinal de igual, como 3x + 2y − 5 = 0, ela vira uma equação.",
+ vis:'<div class="formula">3x + 2y − 5<small>números, letras e operações — sem “=”</small></div>',conf:"Equação"},
+{w:"Fatoração",d:"Processo de transformar uma expressão em uma multiplicação de fatores.",
+ dica:"É o caminho contrário da propriedade distributiva.",
+ exp:"Fatorar é reescrever uma soma ou subtração como um produto. Isso simplifica contas e ajuda a resolver equações.",
+ ex:"6x + 9 = 3(2x + 3), colocando o fator comum 3 em evidência. Também: x² − 9 = (x + 3)(x − 3).",
+ cur:"Com números também funciona: fatorar 12 é escrever 12 = 2 × 2 × 3.",
+ vis:'<div class="formula">6x + 9 = <mark>3</mark>(2x + 3)<small>soma → produto de fatores</small></div>',conf:"Fração"},
+{w:"Fração",d:"Representação de uma parte de um todo.",
+ dica:"Tem numerador em cima e denominador embaixo.",
+ exp:"O denominador diz em quantas partes iguais o todo foi dividido; o numerador diz quantas dessas partes foram tomadas.",
+ ex:"Uma pizza cortada em 4 pedaços iguais, da qual se comem 3: comeu-se 3/4 da pizza.",
+ cur:"Frações equivalentes representam a mesma parte: 1/2 = 2/4 = 50/100 = 50%.",
+ vis:'<svg viewBox="0 0 200 130"><circle cx="70" cy="65" r="52" fill="none" stroke="currentColor" stroke-width="4"/><path d="M70 65V13A52 52 0 1 1 18 65Z" fill="rgba(60,255,150,.35)" stroke="currentColor" stroke-width="3"/><path d="M70 13v104M18 65h104" stroke="currentColor" stroke-width="3"/><text x="160" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="currentColor">3</text><path d="M140 68h40" stroke="currentColor" stroke-width="3"/><text x="160" y="98" text-anchor="middle" font-size="30" font-weight="800" fill="currentColor">4</text></svg>',conf:"Fatoração"},
+{w:"Função",d:"Relação matemática em que cada elemento de um conjunto está associado a um único elemento de outro conjunto.",
+ dica:"Funciona como uma máquina: entra x, sai um único y.",
+ exp:"Cada valor de entrada (domínio) gera exatamente uma saída. Uma entrada nunca pode ter duas saídas diferentes.",
+ ex:"f(x) = 2x + 1. Se x = 3, f(3) = 7. Se x = 0, f(0) = 1.",
+ cur:"Exemplo do dia a dia: o preço a pagar é função da quantidade de litros de combustível.",
+ vis:'<svg viewBox="0 0 210 130"><g font-size="16" font-weight="800" fill="currentColor" text-anchor="middle"><text x="30" y="38">1</text><text x="30" y="70">2</text><text x="30" y="102">3</text><text x="180" y="38">3</text><text x="180" y="70">5</text><text x="180" y="102">7</text></g><ellipse cx="30" cy="65" rx="22" ry="55" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="180" cy="65" rx="22" ry="55" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="#e8590c" stroke-width="3"><path d="M42 33H165M42 65H165M42 97H165"/></g><text x="105" y="125" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">f(x) = 2x + 1</text></svg>',conf:"Conjunto"}
+];
+const app=document.getElementById('app'),hs=document.getElementById('hs');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const byW=w=>T.find(t=>t.w===w);
+const L='ABCDE';
+let best=0,bestName='',player='';
+try{best=+localStorage.getItem('djalma-glossario-best')||0;bestName=localStorage.getItem('djalma-glossario-bestnome')||'';player=localStorage.getItem('djalma-glossario-nome')||''}catch(e){}
+const first=()=>esc(player.split(' ')[0]);
+let S=null;
+const wide=on=>app.classList.toggle('wide',on);
+
+function header(){
+ if(!S){hs.innerHTML=player?`<span class="chip">Jogador: ${esc(player)}</span>`:'';return}
+ hs.innerHTML=`<span class="chip">${esc(player)}</span><span class="chip"><span id="hp">${S.shown||0}</span> pontos</span>${S.streak>=2?`<span class="chip hot">${S.streak} seguidas</span>`:''}`;
+ countTo(document.getElementById('hp'),S.shown||0,S.pts);S.shown=S.pts;
+}
+
+function home(){
+ S=null;splash(true);header();
+ app.innerHTML=`<div class="hero"><div class="glass">
+  <div class="sym" aria-hidden="true">x²</div>
+  <h1>Descubra o Significado</h1>
+  <p class="sub">Glossário de Matemática · 1º ano do Ensino Médio</p>
+  <form id="nf" autocomplete="off" novalidate>
+   <label for="nome" class="vh">Nome do jogador</label>
+   <input id="nome" maxlength="30" placeholder="Digite seu nome" value="${esc(player)}">
+   <p class="err" id="nerr" hidden>Digite seu nome para começar.</p>
+   <button class="go" type="submit">Jogar</button>
+  </form></div></div>`;
+ const f=document.getElementById('nf'),inp=document.getElementById('nome');
+ try{inp.focus({preventScroll:true})}catch(e){}
+ f.onsubmit=ev=>{ev.preventDefault();const n=inp.value.trim().replace(/\s+/g,' ');
+  if(!n){document.getElementById('nerr').hidden=false;inp.focus();return}
+  player=n;try{localStorage.setItem('djalma-glossario-nome',n)}catch(e){}
+  start(T)};
+}
+
+/* chuva de números */
+const cv=document.getElementById('rain'),cx=cv.getContext('2d');
+const CH='0123456789+−×÷=π√∑∞%²³<>xy';const FS=18;
+let W=0,H=0,drops=[],raf=0,last=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rc=()=>CH[Math.floor(Math.random()*CH.length)];
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ drops=Array.from({length:Math.ceil(W/FS)},()=>Math.floor(Math.random()*-H/FS));cx.fillStyle='#020805';cx.fillRect(0,0,W,H);}
+function frame(){
+ cx.fillStyle='rgba(2,8,5,.11)';cx.fillRect(0,0,W,H);
+ cx.font=`600 ${FS}px "Space Grotesk",monospace`;cx.textAlign='center';
+ for(let i=0;i<drops.length;i++){const xp=i*FS+FS/2,y=drops[i]*FS;
+  if(y>0){cx.fillStyle=Math.random()<.08?'#7dffb5':'#13c964';cx.fillText(rc(),xp,y-FS);
+   cx.fillStyle='#e6fff0';cx.fillText(rc(),xp,y);}
+  drops[i]++;if(y>H&&Math.random()>.975)drops[i]=0;}
+}
+function loop(t){raf=requestAnimationFrame(loop);if(t-last<55)return;last=t;frame();}
+function splash(on){document.body.classList.toggle('splash',on);if(!W){size();if(still){for(let k=0;k<70;k++)frame();}else raf=requestAnimationFrame(loop);}}
+addEventListener('resize',size);
+
+/* efeitos */
+function decode(el,txt){
+ if(still){el.textContent=txt;el.classList.add('done');return}
+ const t0=performance.now(),dur=750;
+ const step=()=>{const p=(performance.now()-t0)/dur,n=Math.floor(p*txt.length);
+  el.textContent=txt.split('').map((c,i)=>i<n||c===' '?c:rc()).join('');
+  if(p<1)requestAnimationFrame(step);else{el.textContent=txt;el.classList.add('done')}};
+ step();
+}
+function burst(x,y,color,n){
+ if(still)return;
+ for(let i=0;i<n;i++){const p=document.createElement('span');p.className='pt';p.textContent=rc();
+  const a=Math.random()*Math.PI*2,d=70+Math.random()*170;
+  p.style.cssText=`left:${x}px;top:${y}px;color:${color};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-40}px;--r:${Math.random()*360-180}deg;font-size:${14+Math.random()*16}px`;
+  document.body.append(p);setTimeout(()=>p.remove(),1100);}
+}
+function floatTxt(x,y,txt){if(still)return;const f=document.createElement('div');f.className='float';f.textContent=txt;f.style.left=x+'px';f.style.top=y+'px';document.body.append(f);setTimeout(()=>f.remove(),1200)}
+function flash(color){if(still)return;const f=document.createElement('div');f.className='flash';f.style.boxShadow=`inset 0 0 140px ${color}`;document.body.append(f);setTimeout(()=>f.remove(),750)}
+function combo(n){if(still)return;const c=document.createElement('div');c.className='combo';c.textContent=`COMBO ×${n}!`;document.body.append(c);setTimeout(()=>c.remove(),1450);
+ burst(innerWidth/2,innerHeight*.42,'#ffd23f',30)}
+function countTo(el,from,to,dur=600){if(!el)return;if(still||from===to){el.textContent=to;return}
+ const t0=performance.now();const st=()=>{const p=Math.min(1,(performance.now()-t0)/dur);el.textContent=Math.round(from+(to-from)*(1-(1-p)**3));if(p<1)requestAnimationFrame(st)};st()}
+
+function start(list){splash(false);S={q:shuf(list),i:0,pts:0,streak:0,res:[],miss:[],log:[]};wide(false);next();}
+
+function makeOpts(t){
+ const others=T.filter(x=>x.w!==t.w&&x.w!==t.conf);
+ return shuf([t,byW(t.conf),...shuf(others).slice(0,3)]);
+}
+
+function next(){
+ const t=S.q[S.i];S.opts=makeOpts(t);S.hint=false;S.done=false;header();
+ app.innerHTML=`<div class="prog" aria-hidden="true">${S.q.map((_,k)=>`<i class="${S.res[k]===true?'ok':S.res[k]===false?'bad':k===S.i?'now':''}"></i>`).join('')}</div>
+ <section class="card qcard"><div class="qhead"><span>Palavra ${S.i+1} de ${S.q.length}</span><button class="link" id="sair" style="min-height:auto">Sair do jogo</button></div>
+  <div class="word" id="wd" aria-label="${esc(t.w)}"></div><p class="ask">Qual é o significado desta palavra?</p>
+  <div class="hint" id="hint"><button class="link" id="hb">Ver uma dica (o acerto passa a valer 5 pontos)</button></div></section>
+ <div class="opts">${S.opts.map((o,k)=>`<button class="opt" data-k="${k}" style="--i:${k}"><span class="k">${L[k]}</span><span class="t">${esc(o.d)}</span></button>`).join('')}</div>
+ <div id="learn"></div>`;
+ document.getElementById('sair').onclick=home;
+ document.getElementById('hb').onclick=showHint;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+ window.scrollTo({top:0});
+ setTimeout(()=>decode(document.getElementById('wd'),t.w),250);
+}
+
+function showHint(){
+ if(S.done||S.hint)return;S.hint=true;
+ document.getElementById('hint').innerHTML=`<p>Dica: ${esc(S.q[S.i].dica)}</p>`;
+}
+
+function answer(k){
+ if(S.done)return;S.done=true;
+ const t=S.q[S.i],pick=S.opts[k],ok=pick.w===t.w;
+ let gain=0;
+ if(ok){S.streak++;gain=S.hint?5:10;if(S.streak%3===0)gain+=5;}else{S.streak=0;S.miss.push(t);}
+ S.pts+=gain;S.res[S.i]=ok;S.log.push({t,ok,pick,gain});header();
+ const right=S.opts.findIndex(o=>o.w===t.w);
+ const ob=app.querySelectorAll('.opt'),wd=document.getElementById('wd');if(wd){wd.textContent=t.w;wd.classList.add('done')}
+ const rb=ob[k].getBoundingClientRect(),cx0=rb.left+rb.width/2,cy0=rb.top+rb.height/2;
+ if(ok){burst(cx0,cy0,'#3cff96',26);floatTxt(cx0,rb.top,`+${gain}`);flash('rgba(60,255,150,.35)');if(S.streak>=3&&S.streak%3===0)setTimeout(()=>combo(S.streak),250);}
+ else{flash('rgba(255,92,122,.45)');const q=document.querySelector('.qcard');q.classList.remove('shake');void q.offsetWidth;q.classList.add('shake');}
+ ob.forEach((b,j)=>{b.disabled=true;b.style.animationDelay='0s';const o=S.opts[j];
+  if(j===right)b.classList.add('right');
+  else if(j===k){b.classList.add('wrong');b.querySelector('.t').insertAdjacentHTML('beforeend',`<small>Esta é a definição de “${esc(o.w)}”.</small>`)}
+  else b.classList.add('dim');});
+ const last=S.i===S.q.length-1;
+ const msg=ok?`Resposta correta, ${first()}! +${gain} pontos${S.streak%3===0?' (com bônus de sequência)':''}`:`Resposta incorreta, ${first()}. A alternativa certa é a ${L[right]}.`;
+ document.getElementById('learn').innerHTML=`<section class="card learn${ok?'':' miss'}" aria-live="polite">
+ <div class="lhead"><span class="status">${msg}</span></div>
+ <div class="lbody"><div><h2>${esc(t.w)}</h2>
+  <p class="sec"><b>Significado</b>${esc(t.d)}</p>
+  <p class="sec"><b>Entenda</b>${esc(t.exp)}</p>
+  <p class="sec"><b>Exemplo</b>${esc(t.ex)}</p>
+  <p class="curio"><b>Você sabia?</b> ${esc(t.cur)}</p></div>
+  <div class="vis">${t.vis}</div></div>
+ <div class="lfoot"><span>${S.pts} pontos · ${S.res.filter(Boolean).length} de ${S.i+1} acertos</span><button class="btn" id="nx">${last?'Ver resultado':'Próxima palavra'}</button></div></section>`;
+ const nx=document.getElementById('nx');nx.onclick=()=>{if(last)end();else{S.i++;next();}};
+ nx.focus({preventScroll:true});
+ setTimeout(()=>document.getElementById('learn').scrollIntoView({behavior:still?'auto':'smooth',block:'start'}),450);
+}
+
+function end(){
+ const n=S.q.length,acc=S.res.filter(Boolean).length,r=acc/n,pct=Math.round(r*100);
+ let rec=false;
+ if(n===T.length&&S.pts>best){best=S.pts;bestName=player;rec=true;try{localStorage.setItem('djalma-glossario-best',best);localStorage.setItem('djalma-glossario-bestnome',player)}catch(e){}}
+ const fala=r===1?`Excelente, ${first()}: você acertou todas.`:r>=.7?`Muito bem, ${first()}. Falta pouco para acertar todas.`:r>=.4?`Bom começo, ${first()}. Revise os termos em vermelho e tente de novo.`:`${first()}, estude as fichas e jogue outra vez.`;
+ splash(false);wide(true);header();
+ app.innerHTML=`<div class="res"><section class="card sum"><p class="eyebrow">Resultado de ${esc(player)}${rec?' · novo recorde':''}</p>
+  <div class="big" id="bg">0</div><p style="margin:4px 0 0;color:var(--soft)">pontos</p>
+  <div class="meter"><i id="mt"></i></div><p style="margin:0;font-weight:600">${acc} de ${n} acertos · ${pct}%</p>
+  <h2>${fala}</h2>
+  ${S.miss.length?'<button class="btn" id="err">Refazer só os erros</button>':''}
+  <button class="btn${S.miss.length?' sec':''}" id="again">Jogar de novo</button>
+  <button class="btn sec" id="fich">Fichas de estudo</button>
+  <button class="btn sec" id="men">Trocar jogador</button></section>
+ <section class="card tbl"><h3>Gabarito da rodada</h3><table><thead><tr><th>Palavra</th><th>Resultado</th></tr></thead><tbody>
+  ${S.log.map(x=>`<tr><td><b>${esc(x.t.w)}</b><small>${esc(x.t.d)}</small></td><td class="r ${x.ok?'okt':'badt'}">${x.ok?`Acertou · +${x.gain}`:'Errou'}</td></tr>`).join('')}
+ </tbody></table></section></div>`;
+ countTo(document.getElementById('bg'),0,S.pts,1400);
+ setTimeout(()=>{const m=document.getElementById('mt');if(m)m.style.width=pct+'%'},120);
+ if(r>=.7)setTimeout(()=>{burst(innerWidth/2,innerHeight*.35,'#3cff96',40);burst(innerWidth/2,innerHeight*.35,'#ffd23f',24)},500);
+ const miss=S.miss;
+ const e=document.getElementById('err');if(e)e.onclick=()=>start(miss);
+ document.getElementById('again').onclick=()=>start(T);
+ document.getElementById('fich').onclick=study;
+ document.getElementById('men').onclick=()=>{player='';home()};
+ window.scrollTo({top:0});
+}
+
+function study(){
+ S=null;splash(false);wide(true);header();
+ app.innerHTML=`<div class="bar"><div><p class="eyebrow">Revisão</p><h1 style="font-size:clamp(30px,4.6vw,42px)">Fichas de estudo</h1></div><button class="btn sec" id="sair">Voltar ao início</button></div>
+ <p style="color:var(--soft);margin:10px 0 0">Toque numa ficha para ver o significado e um exemplo. Toque de novo para virar.</p>
+ <div class="cards">${T.map((t,k)=>`<div class="flip"><button data-k="${k}" aria-label="Ficha: ${esc(t.w)}"><div class="face front"><b>${esc(t.w)}</b><span>toque para ver o significado</span></div><div class="face back"><b>${esc(t.w)}</b><span>${esc(t.d)}</span><span style="color:var(--soft)">Exemplo: ${esc(t.ex)}</span></div></button></div>`).join('')}</div>`;
+ document.getElementById('sair').onclick=home;
+ app.querySelectorAll('.flip button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('on'));
+ window.scrollTo({top:0});
+}
+
+document.addEventListener('keydown',ev=>{
+ if(!S||!document.querySelector('.opts')||ev.target.tagName==='INPUT')return;
+ const key=ev.key.toUpperCase();let k=-1;
+ if(/^[1-5]$/.test(key))k=+key-1;else if(/^[A-E]$/.test(key))k=L.indexOf(key);
+ if(!S.done&&k>=0)answer(k);
+ else if(S.done&&ev.key==='Enter'&&document.activeElement?.id!=='nx'){const nx=document.getElementById('nx');if(nx)nx.click();}
+});
+home();
+}
+</script>
+</body>
+</html>
